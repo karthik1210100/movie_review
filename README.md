@@ -2,7 +2,7 @@
 
 # Movie Review
 
-**A production-style Ruby on Rails app — authentication, role-based authorization, Active Storage media, tagging, and a tested request layer.**
+**A Ruby on Rails app for movie reviews, ratings and threaded discussions.**
 
 [![CI](https://img.shields.io/github/actions/workflow/status/karthik1210100/movie_review/rubyonrails.yml?branch=main&style=for-the-badge&label=CI&logo=github)](https://github.com/karthik1210100/movie_review/actions/workflows/rubyonrails.yml)
 &nbsp;
@@ -12,7 +12,7 @@
 &nbsp;
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue?style=for-the-badge)](LICENSE)
 
-[Features](#features) &middot; [Built with](#built-with) &middot; [Domain model](#domain-model) &middot; [Getting started](#getting-started)
+[Code walkthrough](#follow-an-account-through-the-code) &middot; [Features](#features) &middot; [Built with](#built-with) &middot; [Domain model](#domain-model) &middot; [Getting started](#getting-started)
 
 </div>
 
@@ -20,9 +20,21 @@
 
 ## What it is
 
-A full-stack, server-rendered Rails app for discovering and reviewing movies. You sign up, browse a catalogue with posters and trailers, rate and review films, and discuss them through threaded comments — all behind role-based access control.
+A full-stack, server-rendered Rails app for discovering and reviewing movies. You sign up, browse a catalogue with posters and trailers, rate and review films, and discuss them through threaded comments.
 
-It's a portfolio project built to show the pieces a real Rails product needs, wired together properly: authentication, authorization, file uploads, tagging, counter-cached aggregates, and a tested request layer.
+## Follow an account through the code
+
+Start with the [registration request spec](spec/requests/registrations_controller_spec.rb). It exercises both ends of the account lifecycle.
+
+1. **Sign up.** The test posts to `/users`, checks that one user was created and verifies the redirect to the movie catalogue.
+2. **Check ownership.** In [Ability](app/models/ability.rb), the CanCanCan rule matches a record's user to the signed-in user. The rule is separate from the registration tests.
+3. **Close the account.** The deletion example signs in a factory user, clears previous mail deliveries, then checks for one outgoing email and a redirect to sign-in.
+
+After [setup](#getting-started), run just the two request examples with
+
+```bash
+bundle exec rspec spec/requests/registrations_controller_spec.rb
+```
 
 ## Features
 
@@ -31,7 +43,7 @@ It's a portfolio project built to show the pieces a real Rails product needs, wi
 - **Reviews** — write, edit, and delete reviews on any movie.
 - **Ratings** — rate a movie and see its running average, kept fast with a counter cache.
 - **Threaded comments** — discuss a review in a nested comment thread.
-- **Role-based access** — one CanCanCan `Ability` decides who can create, edit, or delete each resource.
+- **Ownership checks** — CanCanCan defines permissions for records associated with the signed-in user.
 - **Tested** — RSpec request and mailer specs with FactoryBot data, run on every push via GitHub Actions.
 
 ## Built with
