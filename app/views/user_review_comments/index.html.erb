@@ -6,9 +6,9 @@
   <% @user_review_comments.each do |user_review_comment| %>
     <%= render user_review_comment %>
     <p>
-      <%= link_to "Show this user review comment", user_review_comment %>
+      <%= link_to "Show this user review comment", movie_review_user_review_comment_path(@movie, @review, user_review_comment) %>
     </p>
   <% end %>
 </div>
 
-<%= link_to "New user review comment", new_user_review_comment_path %>
+<%= link_to "New user review comment", new_movie_review_user_review_comment_path(@movie, @review) %>

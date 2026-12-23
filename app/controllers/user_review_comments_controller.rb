@@ -5,11 +5,18 @@ class UserReviewCommentsController < ApplicationController
   before_action :set_user_review_comment, only: %i[show edit update destroy]
   before_action :authorize_user_review_comment, only: %i[edit update destroy]
 
-  %i[index show new edit].each do |action|
-    define_method(action) do
-      instance_variable_set("@user_review_comments", UserReviewComment.all) if action == :index
-      @user_review_comment ||= @review.user_review_comments.new if action == :new
-    end
+  def index
+    @user_review_comments = @review.user_review_comments
+  end
+
+  def show
+  end
+
+  def new
+    @user_review_comment = @review.user_review_comments.new
+  end
+
+  def edit
   end
 
   def create
@@ -44,7 +51,7 @@ class UserReviewCommentsController < ApplicationController
 
   def handle_success_response(format, status, notice)
     format.html { redirect_to [@movie, @review], notice: notice }
-    format.json { render :show, status: status, location: @user_review_comment }
+    format.json { render :show, status: status, location: [@movie, @review, @user_review_comment] }
   end
 
   def handle_error_response(format, render_action)

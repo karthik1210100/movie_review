@@ -2,7 +2,7 @@
 
 # Movie Review
 
-**A Ruby on Rails app for movie reviews, ratings and threaded discussions.**
+**A Ruby on Rails app for movie reviews, ratings and comments.**
 
 [![CI](https://img.shields.io/github/actions/workflow/status/karthik1210100/movie_review/rubyonrails.yml?branch=main&style=for-the-badge&label=CI&logo=github)](https://github.com/karthik1210100/movie_review/actions/workflows/rubyonrails.yml)
 &nbsp;
@@ -20,7 +20,7 @@
 
 ## What it is
 
-A full-stack, server-rendered Rails app for discovering and reviewing movies. You sign up, browse a catalogue with posters and trailers, rate and review films, and discuss them through threaded comments.
+A full-stack, server-rendered Rails app for discovering and reviewing movies. You sign up, browse a catalogue with posters and trailers, rate and review films, and discuss them in review comments.
 
 ## Follow an account through the code
 
@@ -42,7 +42,7 @@ bundle exec rspec spec/requests/registrations_controller_spec.rb
 - **Movies** — each film has a poster (Active Storage), a trailer URL, genre tags, and a release date.
 - **Reviews** — write, edit, and delete reviews on any movie.
 - **Ratings** — rate a movie and see its running average, kept fast with a counter cache.
-- **Threaded comments** — discuss a review in a nested comment thread.
+- **Review comments** — discuss a review in the comments below it.
 - **Ownership checks** — CanCanCan defines permissions for records associated with the signed-in user.
 - **Tested** — RSpec request and mailer specs with FactoryBot data, run on every push via GitHub Actions.
 
@@ -61,7 +61,7 @@ bundle exec rspec spec/requests/registrations_controller_spec.rb
 ## Domain model
 
 ```
-User ──< Review ──< Comment      a user writes reviews; comments thread onto a review
+User ──< Review ──< Comment      a user writes reviews; comments belong to a review
 User ──< Rating >── Movie         ratings link users and movies
 Movie ──< Taggings (genres)       genres via acts-as-taggable-on
 
