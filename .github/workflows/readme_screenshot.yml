@@ -1,0 +1,34 @@
+name: "Temporary: README screenshot"
+on:
+  push:
+    branches: [ "tmp/readme-screenshot" ]
+permissions:
+  contents: write
+jobs:
+  shot:
+    runs-on: ubuntu-22.04
+    env:
+      RAILS_ENV: development
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: "3.1.3"
+      - run: |
+          gem install bundler -v 2.4.3
+          bundle config set --local frozen false
+          bundle lock --add-platform x86_64-linux
+          bundle install --jobs 4 --retry 3
+          sudo apt-get update -qq && sudo apt-get install -y -qq librsvg2-bin libvips42 fonts-noto-color-emoji
+          bundle exec rails db:schema:load
+          bundle exec rails runner tmp_shot/seed.rb
+      - run: |
+          (bundle exec rails server -p 3000 > /tmp/server.log 2>&1 &)
+          mkdir -p /tmp/pw && cp tmp_shot/shot.mjs /tmp/pw/ && cd /tmp/pw
+          npm init -y >/dev/null && npm i playwright >/dev/null && npx playwright install --with-deps chromium >/dev/null
+          for i in $(seq 30); do curl -sf localhost:3000/users/sign_in >/dev/null && break; sleep 2; done
+          OUT=$GITHUB_WORKSPACE/tmp_shot node shot.mjs || (tail -80 /tmp/server.log; exit 1)
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f tmp_shot/*.png && git commit -m "Add screenshots [skip ci]" && git push
