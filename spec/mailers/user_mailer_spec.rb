@@ -32,7 +32,7 @@ RSpec.describe UserMailer, type: :mailer do
 
     it "renders the goodbye message" do
       expect(mail.body.encoded).to include("Goodbye Karthik")
-      expect(mail.body.encoded).to include("We're sorry to see you leave <strong>Movie Review</strong>. Your account has been successfully cancelled, and all your data has been removed.")
+      expect(mail.body.encoded).to include("We're sorry to see you leave <strong>Movie Review</strong>. Your account has been cancelled and your profile has been removed. Movies, reviews, ratings and comments you posted stay on the site without your name.")
     end
   end
 end

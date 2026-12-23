@@ -13,8 +13,8 @@
   <td class="table-info"><%= render @user_review_comment %></td>
   <td class="table-info"><%= link_to "Back to review", movie_review_path(@movie, @review), class: 'btn btn-outline-secondary' %></td>
   <% if can? :edit, @user_review_comment %>
-  <td class="table-info"><%= link_to "Edit this user review comment", edit_movie_review_user_review_comment_path(@user_review_comment), class: 'btn btn-outline-secondary' %></td>
-  <td class="table-info"><%= button_to "Destroy this user review comment", movie_review_user_review_comment_path	, method: :delete, class: 'btn btn-outline-secondary' %></td>
+  <td class="table-info"><%= link_to "Edit this user review comment", edit_movie_review_user_review_comment_path(@movie, @review, @user_review_comment), class: 'btn btn-outline-secondary' %></td>
+  <td class="table-info"><%= button_to "Destroy this user review comment", movie_review_user_review_comment_path(@movie, @review, @user_review_comment), method: :delete, class: 'btn btn-outline-secondary' %></td>
 <% end %>
   </tbody>
 </table>

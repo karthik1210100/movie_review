@@ -4,8 +4,15 @@ class ReviewsController < ApplicationController
   before_action :set_review, only: %i[show edit update destroy]
   before_action :authorize_review, only: %i[edit update destroy]
 
-  %i[index show new].each do |action|
-    define_method(action) { instance_variable_set("@reviews", Review.all) if action == :index }
+  def index
+    @reviews = @movie.reviews
+  end
+
+  def show
+  end
+
+  def new
+    @review = @movie.reviews.new
   end
 
   def edit
@@ -46,7 +53,7 @@ class ReviewsController < ApplicationController
 
   def handle_success(format, status, notice)
     format.html { redirect_to [@movie], notice: notice }
-    format.json { render :show, status: status, location: @review }
+    format.json { render :show, status: status, location: [@movie, @review] }
   end
 
   def handle_error(format, render_action)
