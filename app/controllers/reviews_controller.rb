@@ -1,14 +1,14 @@
 class ReviewsController < ApplicationController
+  before_action :authenticate_user!
   before_action :set_movie
   before_action :set_review, only: %i[show edit update destroy]
-  before_action :authenticate_user!
+  before_action :authorize_review, only: %i[edit update destroy]
 
   %i[index show new].each do |action|
     define_method(action) { instance_variable_set("@reviews", Review.all) if action == :index }
   end
 
   def edit
-    authorize! :edit, @review
   end
 
   def create
@@ -55,7 +55,11 @@ class ReviewsController < ApplicationController
   end
 
   def set_review
-    @review = Review.find(params[:id])
+    @review = @movie.reviews.find(params[:id])
+  end
+
+  def authorize_review
+    authorize! action_name.to_sym, @review
   end
 
   def set_movie

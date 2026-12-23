@@ -1,6 +1,7 @@
 class MoviesController < ApplicationController
   before_action :authenticate_user!
   before_action :set_movie, only: %i[show edit update destroy movie_rating]
+  before_action :authorize_movie, only: %i[edit update destroy]
 
   %i[index show new edit].each do |action|
     define_method(action) { __send__("handle_#{action}") }
@@ -43,10 +44,13 @@ class MoviesController < ApplicationController
     rating = movie_params.dig('rating')
     rating_record = @movie.movie_ratings.find_or_initialize_by(user_id: current_user.id)
     rating_record.rating = rating
+    first_rating = rating_record.new_record?
 
     if rating_record.save
       update_average_rating
-      redirect_to @movie, notice: rating_record.new_record? ? "Rated successfully." : "Rating updated."
+      redirect_to @movie, notice: first_rating ? "Rated successfully." : "Rating updated."
+    else
+      redirect_to @movie, alert: "Choose a rating from 1 to 5."
     end
   end
 
@@ -88,6 +92,10 @@ class MoviesController < ApplicationController
 
   def set_movie
     @movie = Movie.find(params[:id])
+  end
+
+  def authorize_movie
+    authorize! action_name.to_sym, @movie
   end
 
   def movie_params

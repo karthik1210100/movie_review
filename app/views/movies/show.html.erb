@@ -13,7 +13,7 @@
     </div>
 
     <!-- Trailer video content -->
-    <% if @movie.trailer_url.present? %>
+    <% if @movie.embeddable_trailer? %>
       <div class="d-flex justify-content-center mt-4">
         <iframe
           width="560"
