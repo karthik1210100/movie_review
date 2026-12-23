@@ -16,6 +16,10 @@
 
 </div>
 
+![Movie catalogue with search, date filters, posters, genre tags and average ratings](docs/catalogue.png)
+
+<sub>Sample data: the films and accounts shown are invented.</sub>
+
 ---
 
 ## What it is
