@@ -1,4 +1,11 @@
 class ApplicationController < ActionController::Base
+  rescue_from CanCan::AccessDenied do
+    respond_to do |format|
+      format.html { redirect_to root_path, alert: "You can only change your own content.", status: :see_other }
+      format.json { head :forbidden }
+    end
+  end
+
   # before_action :configure_permitted_parameters, if: :devise_controller?
   # before_action :configure, if: :devise_controller?
   # protected

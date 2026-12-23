@@ -1,7 +1,9 @@
 class UserReviewCommentsController < ApplicationController
+  before_action :authenticate_user!
   before_action :set_movie
   before_action :set_review
   before_action :set_user_review_comment, only: %i[show edit update destroy]
+  before_action :authorize_user_review_comment, only: %i[edit update destroy]
 
   %i[index show new edit].each do |action|
     define_method(action) do
@@ -58,7 +60,11 @@ class UserReviewCommentsController < ApplicationController
   end
 
   def set_user_review_comment
-    @user_review_comment = UserReviewComment.find(params[:id])
+    @user_review_comment = @review.user_review_comments.find(params[:id])
+  end
+
+  def authorize_user_review_comment
+    authorize! action_name.to_sym, @user_review_comment
   end
 
   def set_movie
@@ -66,7 +72,7 @@ class UserReviewCommentsController < ApplicationController
   end
 
   def set_review
-    @review = Review.find(params[:review_id])
+    @review = @movie.reviews.find(params[:review_id])
   end
 
   def user_review_comment_params
