@@ -15,7 +15,7 @@ RSpec.describe Movie do
       end
     end
 
-    ["javascript:alert(1)", "https://example.com/video", "not a url"].each do |url|
+    [ "javascript:alert(1)", "https://example.com/video", "not a url" ].each do |url|
       it "rejects #{url}" do
         movie = build(:movie, trailer_url: url)
 

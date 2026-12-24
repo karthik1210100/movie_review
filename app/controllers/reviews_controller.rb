@@ -44,7 +44,7 @@ class ReviewsController < ApplicationController
   def destroy
     @review.destroy
     respond_to do |format|
-      format.html { redirect_to [@movie], notice: "Review destroyed." }
+      format.html { redirect_to [ @movie ], notice: "Review destroyed.", status: :see_other }
       format.json { head :no_content }
     end
   end
@@ -52,13 +52,13 @@ class ReviewsController < ApplicationController
   private
 
   def handle_success(format, status, notice)
-    format.html { redirect_to [@movie], notice: notice }
-    format.json { render :show, status: status, location: [@movie, @review] }
+    format.html { redirect_to [ @movie ], notice: notice }
+    format.json { render :show, status: status, location: [ @movie, @review ] }
   end
 
   def handle_error(format, render_action)
-    format.html { render render_action, status: :unprocessable_entity }
-    format.json { render json: @review.errors, status: :unprocessable_entity }
+    format.html { render render_action, status: :unprocessable_content }
+    format.json { render json: @review.errors, status: :unprocessable_content }
   end
 
   def set_review

@@ -15,7 +15,7 @@ class MoviesController < ApplicationController
     if @movie.save
       redirect_to @movie, notice: "Movie created successfully."
     else
-      render :new, status: :unprocessable_entity
+      render :new, status: :unprocessable_content
     end
   end
 
@@ -26,8 +26,8 @@ class MoviesController < ApplicationController
         format.html { redirect_to movie_url(@movie), notice: "Movie updated successfully." }
         format.json { render :show, status: :ok, location: @movie }
       else
-        format.html { render :edit, status: :unprocessable_entity }
-        format.json { render json: @movie.errors, status: :unprocessable_entity }
+        format.html { render :edit, status: :unprocessable_content }
+        format.json { render json: @movie.errors, status: :unprocessable_content }
       end
     end
   end
@@ -35,13 +35,13 @@ class MoviesController < ApplicationController
   def destroy
     @movie.destroy
     respond_to do |format|
-      format.html { redirect_to root_url, notice: "Movie destroyed successfully." }
+      format.html { redirect_to root_url, notice: "Movie destroyed successfully.", status: :see_other }
       format.json { head :no_content }
     end
   end
 
   def movie_rating
-    rating = movie_params.dig('rating')
+    rating = movie_params.dig("rating")
     rating_record = @movie.movie_ratings.find_or_initialize_by(user_id: current_user.id)
     rating_record.rating = rating
     first_rating = rating_record.new_record?
@@ -57,7 +57,7 @@ class MoviesController < ApplicationController
   private
 
   def handle_index
-    @movies = Movie.order('average_rating DESC')
+    @movies = Movie.order("average_rating DESC")
     apply_filters
     @movies = @movies.includes(:tags, avatar_attachment: :blob)
                      .paginate(page: params[:page], per_page: 9)

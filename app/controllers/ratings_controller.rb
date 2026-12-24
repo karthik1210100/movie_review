@@ -28,11 +28,11 @@ class RatingsController < ApplicationController
 
     respond_to do |format|
       if @rating.save
-        format.html { redirect_to [@movie], notice: "Rating was successfully created." }
+        format.html { redirect_to [ @movie ], notice: "Rating was successfully created." }
         format.json { render :show, status: :created, location: @rating }
       else
-        format.html { render :new, status: :unprocessable_entity }
-        format.json { render json: @rating.errors, status: :unprocessable_entity }
+        format.html { render :new, status: :unprocessable_content }
+        format.json { render json: @rating.errors, status: :unprocessable_content }
       end
     end
   end
@@ -44,8 +44,8 @@ class RatingsController < ApplicationController
         format.html { redirect_to rating_url(@rating), notice: "Rating was successfully updated." }
         format.json { render :show, status: :ok, location: @rating }
       else
-        format.html { render :edit, status: :unprocessable_entity }
-        format.json { render json: @rating.errors, status: :unprocessable_entity }
+        format.html { render :edit, status: :unprocessable_content }
+        format.json { render json: @rating.errors, status: :unprocessable_content }
       end
     end
   end
@@ -55,7 +55,7 @@ class RatingsController < ApplicationController
     @rating.destroy
 
     respond_to do |format|
-      format.html { redirect_to ratings_url, notice: "Rating was successfully destroyed." }
+      format.html { redirect_to ratings_url, notice: "Rating was successfully destroyed.", status: :see_other }
       format.json { head :no_content }
     end
   end

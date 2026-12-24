@@ -7,7 +7,7 @@ class User < ApplicationRecord
   has_many :movies
   has_many :user_review_comments
   has_many :reviews, through: :user_review_comments
-  has_one_attached :avatar,dependent: :destroy
+  has_one_attached :avatar, dependent: :destroy
 
   validates :email, presence: true, uniqueness: true
 end

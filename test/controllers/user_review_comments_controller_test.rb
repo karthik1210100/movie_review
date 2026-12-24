@@ -17,7 +17,7 @@ class UserReviewCommentsControllerTest < ActionDispatch::IntegrationTest
 
   test "should create user_review_comment" do
     assert_difference("UserReviewComment.count") do
-      post user_review_comments_url, params: { user_review_comment: {  } }
+      post user_review_comments_url, params: { user_review_comment: {} }
     end
 
     assert_redirected_to user_review_comment_url(UserReviewComment.last)
@@ -34,7 +34,7 @@ class UserReviewCommentsControllerTest < ActionDispatch::IntegrationTest
   end
 
   test "should update user_review_comment" do
-    patch user_review_comment_url(@user_review_comment), params: { user_review_comment: {  } }
+    patch user_review_comment_url(@user_review_comment), params: { user_review_comment: {} }
     assert_redirected_to user_review_comment_url(@user_review_comment)
   end
 
