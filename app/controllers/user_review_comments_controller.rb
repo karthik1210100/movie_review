@@ -50,18 +50,18 @@ class UserReviewCommentsController < ApplicationController
   private
 
   def handle_success_response(format, status, notice)
-    format.html { redirect_to [@movie, @review], notice: notice }
-    format.json { render :show, status: status, location: [@movie, @review, @user_review_comment] }
+    format.html { redirect_to [ @movie, @review ], notice: notice }
+    format.json { render :show, status: status, location: [ @movie, @review, @user_review_comment ] }
   end
 
   def handle_error_response(format, render_action)
-    format.html { render render_action, status: :unprocessable_entity }
-    format.json { render json: @user_review_comment.errors, status: :unprocessable_entity }
+    format.html { render render_action, status: :unprocessable_content }
+    format.json { render json: @user_review_comment.errors, status: :unprocessable_content }
   end
 
   def handle_destroy_response
     respond_to do |format|
-      format.html { redirect_to [@movie, @review], notice: "Review's comment destroyed." }
+      format.html { redirect_to [ @movie, @review ], notice: "Review's comment destroyed.", status: :see_other }
       format.json { head :no_content }
     end
   end

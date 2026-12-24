@@ -12,8 +12,8 @@ RSpec.describe UserMailer, type: :mailer do
 
     it "renders the headers" do
       expect(mail.subject).to eq("Welcome to Our App!")
-      expect(mail.to).to eq([user.email])
-      expect(mail.from).to eq(["no-reply@movie_review_app.com"])
+      expect(mail.to).to eq([ user.email ])
+      expect(mail.from).to eq([ "no-reply@movie_review_app.com" ])
     end
 
     it "renders the body" do
@@ -26,8 +26,8 @@ RSpec.describe UserMailer, type: :mailer do
 
     it "renders the headers" do
       expect(mail.subject).to eq("We're sorry to see you go!")
-      expect(mail.to).to eq([user.email])
-      expect(mail.from).to eq(["no-reply@movie_review_app.com"])
+      expect(mail.to).to eq([ user.email ])
+      expect(mail.from).to eq([ "no-reply@movie_review_app.com" ])
     end
 
     it "renders the goodbye message" do

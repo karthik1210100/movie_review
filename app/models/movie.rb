@@ -20,8 +20,8 @@ class Movie < ApplicationRecord
   %w[recent popular].each do |filter_type|
     scope "#{filter_type}_movies", -> {
       case filter_type
-      when 'recent' then order(released_at: :desc)
-      when 'popular' then order(average_rating: :desc)
+      when "recent" then order(released_at: :desc)
+      when "popular" then order(average_rating: :desc)
       end
     }
   end
@@ -50,7 +50,7 @@ class Movie < ApplicationRecord
     case uri.host
     when /youtu\.be/ then uri.path.delete_prefix("/")
     when /youtube\.com/
-      uri.path[%r{\A/(?:embed|shorts|live)/([\w-]+)}, 1] || CGI.parse(uri.query.to_s)['v'].first
+      uri.path[%r{\A/(?:embed|shorts|live)/([\w-]+)}, 1] || uri.query.to_s[/(?:\A|&)v=([\w-]+)(?=&|\z)/, 1]
     end
   rescue URI::InvalidURIError
     nil
@@ -58,10 +58,10 @@ class Movie < ApplicationRecord
 
   def normalize_tags
     self.tag_list = case tag_list
-                    when Array then tag_list.map(&:strip).reject(&:blank?)
-                    when String then tag_list.split(',').map(&:strip).reject(&:blank?)
-                    else tag_list
-                    end
+    when Array then tag_list.map(&:strip).reject(&:blank?)
+    when String then tag_list.split(",").map(&:strip).reject(&:blank?)
+    else tag_list
+    end
   end
 
   %w[highest lowest average].each do |stat|

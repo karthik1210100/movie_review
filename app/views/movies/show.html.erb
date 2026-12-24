@@ -5,7 +5,7 @@
       <% if @movie.avatar.present? %>
         <%= image_tag(@movie.avatar, size: "250x250", class: "rounded-circle shadow-sm") %>
       <% else %>
-        <%= image_tag("https://via.placeholder.com/250?text=No+Image", class: "rounded-circle shadow-sm") %>
+        <%= image_tag("https://placehold.co/250?text=No+Image", class: "rounded-circle shadow-sm") %>
       <% end %>
     </div>
     <div class="text-center">
@@ -112,7 +112,7 @@
                   <%= link_to "✏️ Edit", edit_movie_review_path(@movie, review), class: 'btn btn-outline-warning btn-sm px-3' %>
                 </td>
                 <td class="text-center">
-                  <%= button_to "🗑️ Delete", movie_review_path(@movie, review), method: :delete, data: { confirm: 'Are you sure?' }, class: 'btn btn-outline-danger btn-sm px-3' %>
+                  <%= button_to "🗑️ Delete", movie_review_path(@movie, review), method: :delete, form: { data: { turbo_confirm: 'Are you sure?' } }, class: 'btn btn-outline-danger btn-sm px-3' %>
                 </td>
               <% end %>
             </tr>
@@ -127,7 +127,7 @@
   <div class="d-flex justify-content-center gap-3 mb-5">
     <% if can? :edit, @movie %>
       <%= link_to "✏️ Edit Movie", edit_movie_path(@movie), class: 'btn btn-outline-primary px-4 rounded-pill' %>
-      <%= button_to "🗑️ Delete Movie", @movie, method: :delete, data: { confirm: 'Are you sure?' }, class: 'btn btn-outline-danger px-4 rounded-pill' %>
+      <%= button_to "🗑️ Delete Movie", @movie, method: :delete, form: { data: { turbo_confirm: 'Are you sure?' } }, class: 'btn btn-outline-danger px-4 rounded-pill' %>
     <% end %>
     <%= link_to "⬅️ Back to Movies", movies_path, class: 'btn btn-outline-secondary px-4 rounded-pill' %>
   </div>
@@ -136,18 +136,6 @@
 
 <script>
     document.addEventListener("turbo:load", function () {
-        const toggleLinks = document.querySelectorAll(".toggle-user-list");
-        toggleLinks.forEach(function (link) {
-            link.addEventListener("click", function (event) {
-                event.preventDefault();
-                const rating = this.getAttribute("data-rating");
-                const list = document.getElementById("user-list-" + rating);
-                if (list) {
-                    list.classList.toggle("d-none");
-                }
-            });
-        });
-
         const stars = document.querySelectorAll("#star-container i");
         const ratingInput = document.getElementById("rating-value");
         let selectedRating = 0;
@@ -189,7 +177,7 @@
                 }
             });
         }
-    });
+    }, { once: true });
 </script>
 
 <style>

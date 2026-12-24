@@ -55,7 +55,7 @@
             <td class="text-center">
               <% if can? :edit, comment %>
                 <%= link_to "✏️ Edit", edit_movie_review_user_review_comment_path(@movie, @review, comment), class: "btn btn-outline-secondary btn-sm me-2" %>
-                <%= button_to "🗑️ Delete", movie_review_user_review_comment_path(@movie, @review, comment), method: :delete, data: { confirm: "Are you sure?" }, class: "btn btn-outline-danger btn-sm" %>
+                <%= button_to "🗑️ Delete", movie_review_user_review_comment_path(@movie, @review, comment), method: :delete, form: { data: { turbo_confirm: "Are you sure?" } }, class: "btn btn-outline-danger btn-sm" %>
               <% else %>
                 <span class="text-muted fst-italic">No actions available</span>
               <% end %>

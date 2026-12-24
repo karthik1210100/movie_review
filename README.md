@@ -54,7 +54,7 @@ bundle exec rspec spec/requests/registrations_controller_spec.rb
 
 | Area | Tech |
 |---|---|
-| Framework | Ruby on Rails (server-rendered, MVC) |
+| Framework | Ruby 4.0, Rails 8.1 with Hotwire (server-rendered, MVC) |
 | Auth | Devise |
 | Authorization | CanCanCan |
 | Media & files | Active Storage + image_processing |
@@ -73,6 +73,8 @@ Movie: Active Storage poster · trailer_url · average_rating (+ counter cache)
 ```
 
 ## Getting started
+
+You need the Ruby version in [.ruby-version](.ruby-version), and [libvips](https://www.libvips.org/install.html) to resize posters and profile pictures.
 
 ```bash
 bundle install

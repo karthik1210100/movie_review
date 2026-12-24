@@ -1,6 +1,6 @@
 class Users::RegistrationsController < Devise::RegistrationsController
-  before_action :configure_sign_up_params, only: [:create]
-  before_action :configure_account_update_params, only: [:update]
+  before_action :configure_sign_up_params, only: [ :create ]
+  before_action :configure_account_update_params, only: [ :update ]
   before_action :authenticate_user!
 
   %i[new edit update cancel].each do |action|
@@ -23,7 +23,7 @@ class Users::RegistrationsController < Devise::RegistrationsController
 
   def send_welcome_email
     UserMailer.welcome_email(current_user).deliver_now
-    redirect_to root_path, notice: 'Welcome email sent!'
+    redirect_to root_path, notice: "Welcome email sent!"
   end
 
   protected
@@ -33,7 +33,7 @@ class Users::RegistrationsController < Devise::RegistrationsController
   end
 
   def configure_account_update_params
-    devise_parameter_sanitizer.permit(:account_update, keys: permitted_attributes + [:email])
+    devise_parameter_sanitizer.permit(:account_update, keys: permitted_attributes + [ :email ])
   end
 
   def after_destroy_path_for(_resource)
@@ -51,6 +51,6 @@ class Users::RegistrationsController < Devise::RegistrationsController
   private
 
   def permitted_attributes
-    [:first_name, :last_name, :location, :attribute, :avatar]
+    [ :first_name, :last_name, :location, :attribute, :avatar ]
   end
 end
