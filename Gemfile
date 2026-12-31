@@ -5,7 +5,7 @@ ruby file: ".ruby-version"
 gem "rails", "~> 8.1.4"
 
 # Database and web server
-gem "sqlite3", "~> 2.11"
+gem "sqlite3", "~> 2.12"
 gem "puma", "~> 8.2"
 
 # Front end
